@@ -10,7 +10,8 @@ Beleznik runs locally on your Android device. It does not require user accounts,
 
 - **Isolated local database:** Notes, folders, tags, attachments, full-text search index (FTS5), and planner tasks are stored in a local ACID SQLite database (`WAL`, `foreign_keys=ON`, `PRAGMA secure_delete=ON` so deleted records are physically zeroed).
 - **No cloud auto-backup:** Android Auto Backup (`android:allowBackup="false"`) and cloud/device-to-device data extraction rules are disabled.
-- **Image sanitization:** Photos added from the gallery are read via Android Photo Picker (`content://` URIs only), scaled to ≤2048 px, and re-encoded to JPEG with randomized UUID filenames so EXIF and GPS metadata are stripped before saving.
+- **Image sanitization:** Photos added from the gallery, shared via Android Share Sheet, or imported from external documents are read via scoped `content://` URIs only, scaled to ≤2048 px, and re-encoded with randomized UUID filenames so EXIF and GPS metadata are stripped before saving.
+- **Local import & encrypted backups:** Importing notes (`.docx`, `.txt`, `.md`, `.html`, Google Keep `.json`/`.zip`) and creating/restoring portable `.beleznik` backups happen 100% locally via Android's Storage Access Framework (no broad storage permissions). Password-protected backups use `PBKDF2WithHmacSHA256` (200,000 iterations) and `AES-256-GCM`.
 - **Screen protection (`FLAG_SECURE`):** An optional privacy toggle in Settings blocks screenshots, screen recording, and note previews in the system Recents switcher.
 - **Local reminders:** Exact scheduled task reminders run locally through Android `AlarmManager` and `BootReceiver` without any push-notification server.
 
