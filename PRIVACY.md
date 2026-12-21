@@ -21,7 +21,7 @@ Beleznik works fully offline. An in-app toggle in Settings lets you disable auto
 
 When enabled (or when manually checking for updates), network traffic is limited to:
 
-1. **Private release updates:** Checks a self-hosted HTTPS release endpoint (`usesCleartextTraffic="false"`) using only a randomly generated per-install ID (resettable at any time in Settings), app version, device model, and launch count. Downloaded APK packages are verified fail-closed against a 64-hex SHA-256 checksum before being handed to the Android package installer. No note, task, image, or personal data is ever transmitted.
+1. **Release announcements:** Checks a self-hosted HTTPS endpoint (`usesCleartextTraffic="false"`) using only a randomly generated per-install ID (resettable at any time in Settings), app version, device model, and launch count to check if a newer version is available. Beleznik does not request `REQUEST_INSTALL_PACKAGES` and never downloads or installs packages in the background. No note, task, image, or personal data is ever transmitted.
 
 ## Legal compliance (Serbia ZZPL & EU GDPR)
 
